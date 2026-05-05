@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psych 101 — Final Exam Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1209;
+  --cream: #faf6ee;
+  --warm: #f2e8d5;
+  --gold: #c8922a;
+  --gold-light: #e8b84b;
+  --rust: #9b4219;
+  --sage: #4a6741;
+  --slate: #3a4a5c;
+  --muted: #7a6e60;
+  --card: #ffffff;
+  --border: #e0d5c0;
+  --correct: #2d6a4f;
+  --wrong: #9b2335;
+  --correct-bg: #d8f3dc;
+  --wrong-bg: #fce4e8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 3rem 2rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 40px,
+    rgba(200,146,42,0.04) 40px, rgba(200,146,42,0.04) 41px
+  );
+}
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+header h1 span { color: var(--gold-light); font-style: italic; }
+header p {
+  margin-top: 0.5rem;
+  color: rgba(250,246,238,0.65);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+}
+.header-line {
+  width: 60px; height: 2px;
+  background: var(--gold);
+  margin: 1.2rem auto 0;
+  position: relative;
+}
+
+/* ── NAV TABS ── */
+nav {
+  background: var(--ink);
+  border-bottom: 2px solid var(--gold);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+nav::-webkit-scrollbar { display: none; }
+nav button {
+  background: none;
+  border: none;
+  color: rgba(250,246,238,0.55);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1rem 1.3rem;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  top: 2px;
+}
+nav button:hover { color: var(--gold-light); }
+nav button.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+}
+
+/* ── MAIN LAYOUT ── */
+main { max-width: 860px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+
+/* ── SECTION PANELS ── */
+.panel { display: none; animation: fadeUp 0.35s ease; }
+.panel.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.section-subtitle {
+  color: var(--muted);
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── CONCEPT CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.4rem;
+  cursor: pointer;
+  background: var(--warm);
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+}
+.card-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+}
+.card-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--gold-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.card-toggle {
+  font-size: 1.2rem;
+  color: var(--gold);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+  font-weight: 700;
+  line-height: 1;
+}
+.card.open .card-toggle { transform: rotate(45deg); }
+
+.card-body {
+  display: none;
+  padding: 1.4rem 1.4rem 1.5rem;
+}
+.card.open .card-body { display: block; }
+
+.definition {
+  background: var(--warm);
+  border-left: 3px solid var(--gold);
+  padding: 0.8rem 1rem;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 1rem;
+  font-size: 0.94rem;
+}
+.definition strong { color: var(--rust); font-weight: 500; }
+
+.story-block {
+  background: #f0f7f4;
+  border: 1px solid #c3dfd4;
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+}
+.story-block::before {
+  content: '📖 Story / Real World';
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.study-block {
+  background: #f5f0fa;
+  border: 1px solid #d5c8e8;
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+}
+.study-block::before {
+  content: '🔬 Key Study';
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5a3d8a;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.bullets { padding-left: 1.3rem; }
+.bullets li { margin-bottom: 0.3rem; font-size: 0.93rem; }
+.bullets li strong { color: var(--slate); font-weight: 500; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+@media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+.mini-card {
+  background: var(--warm);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+}
+.mini-card strong { display: block; font-weight: 500; color: var(--rust); margin-bottom: 0.2rem; }
+
+table.nice {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin-top: 0.8rem;
+}
+table.nice th {
+  background: var(--ink);
+  color: var(--gold-light);
+  padding: 0.5rem 0.8rem;
+  text-align: left;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+table.nice td {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+table.nice tr:nth-child(even) td { background: var(--warm); }
+
+/* ── QUIZ ── */
+.quiz-intro {
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 6px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.quiz-intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+.quiz-intro p { color: rgba(250,246,238,0.7); font-size: 0.92rem; }
+
+.quiz-progress-wrap {
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.quiz-progress-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+.quiz-progress-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.question-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+.q-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+.q-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+  color: var(--ink);
+}
+.options { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.option-btn {
+  background: var(--warm);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.91rem;
+  color: var(--ink);
+  transition: all 0.15s;
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: #fdf3df;
+}
+.option-btn .opt-letter {
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  color: var(--gold);
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  margin-top: 0.05rem;
+}
+.option-btn.correct {
+  background: var(--correct-bg);
+  border-color: var(--correct);
+  color: var(--correct);
+}
+.option-btn.wrong {
+  background: var(--wrong-bg);
+  border-color: var(--wrong);
+  color: var(--wrong);
+}
+.option-btn.reveal-correct {
+  background: var(--correct-bg);
+  border-color: var(--correct);
+}
+
+.explanation {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  background: #f8f4ec;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.88rem;
+  display: none;
+}
+.explanation.show { display: block; }
+.explanation strong { color: var(--rust); }
+
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  gap: 1rem;
+}
+.btn {
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 4px;
+  padding: 0.75rem 1.6rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn:hover { background: var(--slate); }
+.btn.gold { background: var(--gold); color: var(--ink); font-weight: 700; }
+.btn.gold:hover { background: var(--gold-light); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.score-card {
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 8px;
+  padding: 3rem 2rem;
+  text-align: center;
+  display: none;
+}
+.score-card.show { display: block; }
+.score-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.score-label {
+  color: rgba(250,246,238,0.6);
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.score-grade {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+/* ── FLASHCARDS ── */
+.flashcard-wrap {
+  perspective: 1000px;
+  margin: 0 auto 2rem;
+  max-width: 560px;
+  height: 260px;
+  cursor: pointer;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+}
+.flashcard-wrap.flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+.fc-front {
+  background: var(--ink);
+  color: var(--cream);
+  border: 2px solid var(--gold);
+}
+.fc-front .fc-term {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+.fc-front .fc-hint {
+  font-size: 0.78rem;
+  color: rgba(250,246,238,0.4);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 1.2rem;
+}
+.fc-back {
+  background: var(--warm);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  transform: rotateY(180deg);
+}
+.fc-back .fc-answer { font-size: 0.95rem; line-height: 1.6; }
+
+.fc-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.fc-counter {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.fc-category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+.fc-filter-btn {
+  background: var(--warm);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+  color: var(--ink);
+}
+.fc-filter-btn.active, .fc-filter-btn:hover {
+  background: var(--ink);
+  color: var(--gold-light);
+  border-color: var(--ink);
+}
+
+/* ── TIMELINE ── */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+.tl-dot {
+  position: absolute;
+  left: -1.7rem;
+  top: 0.3rem;
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+}
+.tl-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+.tl-content { font-size: 0.92rem; }
+.tl-content strong { color: var(--rust); }
+
+/* ── COMPARISON TABLES ── */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0.8rem 0;
+}
+@media (max-width: 480px) { .compare-grid { grid-template-columns: 1fr; } }
+.compare-col { border: 1.5px solid var(--border); border-radius: 5px; overflow: hidden; }
+.compare-header {
+  background: var(--ink);
+  color: var(--gold-light);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.compare-body { padding: 0.8rem 0.9rem; font-size: 0.88rem; }
+.compare-body li { margin-bottom: 0.3rem; }
+
+/* ── PILLS ── */
+.pill-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.pill {
+  background: var(--warm);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+  color: var(--slate);
+}
+.pill.gold { background: #fdf3df; border-color: var(--gold); color: var(--rust); }
+
+/* ── BACK TO TOP ── */
+.back-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--ink);
+  color: var(--gold-light);
+  border: none;
+  border-radius: 50%;
+  width: 44px; height: 44px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  transition: background 0.2s;
+  z-index: 200;
+}
+.back-top:hover { background: var(--gold); color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Psych 101 — <span>Final Exam</span> Study Guide</h1>
+  <p>Intelligence · Personality · Stress · Psychopathology · Therapy</p>
+  <div class="header-line"></div>
+</header>
+
+<nav id="main-nav">
+  <button class="active" onclick="showPanel('intelligence', this)">Intelligence</button>
+  <button onclick="showPanel('personality', this)">Personality</button>
+  <button onclick="showPanel('stress', this)">Stress & Health</button>
+  <button onclick="showPanel('psychopathology', this)">Psychopathology</button>
+  <button onclick="showPanel('therapy', this)">Therapy</button>
+  <button onclick="showPanel('flashcards', this)">Flashcards</button>
+  <button onclick="showPanel('quiz', this)">Practice Quiz</button>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════════
+     INTELLIGENCE
+══════════════════════════════════════════════ -->
+<div class="panel active" id="intelligence">
+  <div class="section-title">Intelligence</div>
+  <div class="section-subtitle">IQ Testing · Theories of Intelligence · Genes vs. Environment · Stereotype Threat</div>
+
+  <!-- SAT / Standardized Tests -->
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>What Do IQ & Standardized Tests Actually Measure?</h3>
+      <span class="card-tag">Core Concept</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        <strong>Validity</strong> — Does the test measure what it's supposed to? (intelligence, not wealth/access)<br>
+        <strong>Reliability</strong> — Does it give consistent results each time?<br>
+        <strong>Key logic:</strong> A test can be reliable but invalid. It CANNOT be valid but unreliable.
+      </div>
+      <div class="story-block">
+        Imagine a scale that always says you weigh 200 lbs — even for a child. That's <em>reliable</em> (consistent) but wildly <em>invalid</em> (wrong). Now imagine a scale that randomly varies ±50 lbs — it can't possibly be valid because you can't trust a single reading. Same logic applies to tests.
+      </div>
+      <p style="font-size:0.92rem; margin-bottom:0.8rem;"><strong>The SAT specifically:</strong></p>
+      <ul class="bullets">
+        <li>Mean (μ) = 500 per section, Standard Deviation (σ) = 100</li>
+        <li>Normally distributed → 68–95–99.7 rule applies</li>
+        <li><strong>Reliability: r = 0.9</strong> (very high) — you'd score similarly if you retook it tomorrow</li>
+        <li><strong>Validity: r = 0.5</strong> with first-year GPA — moderate, but not perfect</li>
+        <li>Tutoring/coaching benefits are <em>small but real</em> (more for math than English)</li>
+        <li>Expensive prep courses threaten both validity (measuring wealth?) AND reliability (inflated retake scores)</li>
+      </ul>
+      <div class="study-block">
+        <strong>68–95–99.7 Rule:</strong> If SAT mean = 500, σ = 100 → 600 = 1 SD above mean = top 16% (84th percentile). Only ~16% scored higher. Scoring 600 means you outscored 84% of test-takers.
+      </div>
+    </div>
+  </div>
+
+  <!-- Theories of Intelligence -->
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Theories of Intelligence — g-factor to Gardner's 8</h3>
+      <span class="card-tag">Theories</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="compare-grid">
+        <div class="compare-col">
+          <div class="compare-header">Spearman's g-factor</div>
+          <div class="compare-body">One general intelligence underlies ALL tasks. Every test taps into it. Think of "g" as a master engine powering all mental tasks.</div>
+        </div>
+        <div class="compare-col">
+          <div class="compare-header">Thurstone's 7 Abilities</div>
+          <div class="compare-body">Word fluency, verbal comprehension, spatial ability, perceptual speed, numerical ability, inductive reasoning, memory — seven separate engines.</div>
+        </div>
+      </div>
+      <div class="compare-grid" style="margin-top:0.8rem;">
+        <div class="compare-col">
+          <div class="compare-header">Fluid Intelligence (Gf)</div>
+          <div class="compare-body">Reasoning quickly and abstractly. "On-the-spot" thinking. <em>Decreases with age.</em> Example: solving a new puzzle type you've never seen.</div>
+        </div>
+        <div class="compare-col">
+          <div class="compare-header">Crystallized Intelligence (Gc)</div>
+          <div class="compare-body">Accumulated knowledge & vocabulary. <em>Increases with age.</em> Example: knowing what "ephemeral" means because you read a lot.</div>
+        </div>
+      </div>
+      <div class="definition" style="margin-top:1rem;">
+        <strong>Gardner's 8 Intelligences:</strong> Linguistic, Logical-Mathematical, Spatial, Musical, Bodily-Kinesthetic, Interpersonal (reading others), Intrapersonal (knowing yourself), Naturalist (nature patterns).
+      </div>
+      <div class="story-block">
+        Why does this matter? A kid who struggles in math class might have extraordinary musical or interpersonal intelligence. Gardner's theory challenges the idea that a single number (IQ) can define someone's potential. Your friend who's terrible at tests but great at reading people? High interpersonal intelligence.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Sternberg's 3:</strong> Analytical (book smart, predicts grades), Creative (innovation, adapting to new situations), Practical (street smart, everyday problems with messy real-world answers).
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Emotional Intelligence:</strong> Perceiving, understanding, managing, and using emotions. Emotionally intelligent people aren't controlled by their feelings — they use them wisely.
+      </div>
+    </div>
+  </div>
+
+  <!-- IQ Tests / History -->
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>History of IQ Testing — Binet to WAIS</h3>
+      <span class="card-tag">History</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Galton (early)</div>
+          <div class="tl-content"><strong>Hereditary intelligence</strong> — believed smarts were inherited.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Binet</div>
+          <div class="tl-content"><strong>Mental age</strong> — if a 10-year-old performs like the average 8-year-old, their mental age is 8. Practical: identify kids needing extra help.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Terman (Stanford)</div>
+          <div class="tl-content"><strong>Stanford-Binet</strong> — adapted Binet for the US. Coined the term IQ. Formula: <em>IQ = (Mental Age / Chronological Age) × 100</em>.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Wechsler (WAIS)</div>
+          <div class="tl-content">Subtests: Similarities (reasoning), Vocabulary, Block Design (visual), Letter-Number Sequencing (working memory). Today's gold standard for adults.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Heritability & Environment -->
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Genes, Heritability, and the Flynn Effect</h3>
+      <span class="card-tag">Nature vs. Nurture</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        <strong>Heritability (H)</strong> = proportion of variation in a trait within a population that is due to genetics. Formula: H = Genes ÷ (Genes + Environment). As environmental variation goes UP, heritability goes DOWN.
+      </div>
+      <div class="story-block">
+        Heritability does NOT mean "unchangeable." PKU (phenylketonuria) is 100% genetic — but avoiding one amino acid (phenylalanine) completely prevents cognitive impairment. Myopia is largely genetic — but glasses fix it. Genetic ≠ destiny.
+      </div>
+      <div class="definition">
+        <strong>Flynn Effect:</strong> Average IQ has risen ~3 points per decade worldwide. If intelligence were purely genetic, this couldn't happen so fast. Environment (better nutrition, education, abstract thinking) drives this rise.
+      </div>
+      <p style="font-size:0.92rem; margin:0.8rem 0 0.4rem;"><strong>How we study heritability:</strong></p>
+      <ul class="bullets">
+        <li><strong>MZ twins (identical)</strong> vs. <strong>DZ twins (fraternal)</strong> — raised together or apart</li>
+        <li><strong>Adoption studies</strong> — is a child's IQ closer to biological or adoptive parents?</li>
+        <li>Caveat: identical twins look alike, so people treat them similarly ("pretty privilege") — environment contamination</li>
+      </ul>
+      <div class="study-block">
+        <strong>Rosenthal Study (1968) — Expectancy Effects:</strong> Teachers told randomly selected students were "intellectual bloomers." Those students actually showed greater IQ gains. Expectation changes behavior, which changes outcomes. Related: <strong>Dweck's Fixed vs. Growth Mindset</strong> — believing intelligence can grow actually makes it grow.
+      </div>
+    </div>
+  </div>
+
+  <!-- Stereotype Threat -->
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Stereotype Threat & Racial/Ethnic Differences in IQ</h3>
+      <span class="card-tag">Critical Concept</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        <strong>Stereotype Threat:</strong> Worrying about confirming a negative stereotype about your group can harm your actual performance on that task — even just being asked to identify your race before a test can hurt scores.
+      </div>
+      <div class="study-block">
+        <strong>Steele (1999) — Women & Math:</strong> When told gender differences in math exist, women scored LOWER and men scored HIGHER vs. when no mention was made. The threat itself caused the gap.<br><br>
+        <strong>Shih et al. (1999) — Asian Women:</strong> When "Asian" identity was primed → math scores went UP (positive stereotype). When "female" identity was primed → scores went DOWN. Subtle priming worked better than obvious priming.
+      </div>
+      <div class="story-block">
+        Think of it like this: you're taking a math test and someone says, "By the way, women usually do worse on this." Now part of your brain is thinking about that stereotype instead of the math. You've lost mental bandwidth to anxiety. The gap isn't biology — it's social pressure in the moment.
+      </div>
+      <ul class="bullets">
+        <li>Within-group differences are greater than between-group differences in IQ</li>
+        <li>Environment likely plays a greater role than genetics in group differences</li>
+        <li>Intelligence differences between groups are almost certainly almost completely environmental</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PERSONALITY
+══════════════════════════════════════════════ -->
+<div class="panel" id="personality">
+  <div class="section-title">Personality</div>
+  <div class="section-subtitle">Freud · Psychosexual Stages · Defense Mechanisms · Trait Theory · Big 5 · Assessment</div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Freud & Psychoanalysis — The Whole Framework</h3>
+      <span class="card-tag">Freud</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        Freud believed personality is shaped by <strong>unconscious impulses</strong> (mainly sex and aggression) that we repress to function in society. This repression causes psychological illness. Treatment: make the unconscious conscious.
+      </div>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <div class="compare-header">Id</div>
+          <div class="compare-body">Innate, unconscious, wants pleasure NOW. The "it" — baby-like drive for immediate satisfaction. No logic, no morals.</div>
+        </div>
+        <div class="compare-col">
+          <div class="compare-header">Ego</div>
+          <div class="compare-body">Reality principle. Develops early. Mediates between id's demands and the real world. "We want that, but we have to wait."</div>
+        </div>
+      </div>
+      <div class="compare-col" style="margin:0.8rem 0; border:1.5px solid var(--border); border-radius:5px; overflow:hidden;">
+        <div class="compare-header">Superego</div>
+        <div class="compare-body">Conscience. Develops later (after Oedipus/Electra complex). The "should" voice — moral standards, guilt, ideals.</div>
+      </div>
+      <p style="font-size:0.92rem; margin-bottom:0.8rem;"><strong>Freudian Techniques:</strong></p>
+      <ul class="bullets">
+        <li><strong>Dream analysis:</strong> Manifest content (literal dream) vs. Latent content (hidden unconscious meaning)</li>
+        <li><strong>Free association:</strong> Say whatever comes to mind, no filter — reveals unconscious patterns</li>
+        <li><strong>Freudian slips:</strong> Verbal mistakes that reveal unconscious thoughts ("I love/hate you")</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Defense Mechanisms — Your Ego's Toolkit</h3>
+      <span class="card-tag">Freud</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        Defense mechanisms protect the ego from anxiety caused by id impulses or superego guilt. They are mostly <em>unconscious</em>.
+      </div>
+      <table class="nice">
+        <tr><th>Mechanism</th><th>What it is</th><th>Example</th></tr>
+        <tr><td><strong>Repression</strong></td><td>Primary defense — push unacceptable thought into unconscious</td><td>Forgetting a traumatic event completely</td></tr>
+        <tr><td><strong>Displacement</strong></td><td>Redirect impulse to a "safer" target</td><td>Yell at your dog after your boss yells at you</td></tr>
+        <tr><td><strong>Sublimation</strong></td><td>Transform impulse into socially acceptable behavior</td><td>Channel aggression into competitive sports</td></tr>
+        <tr><td><strong>Reaction Formation</strong></td><td>Do the OPPOSITE of what you actually want</td><td>Being extremely kind to someone you secretly dislike</td></tr>
+        <tr><td><strong>Projection</strong></td><td>Attribute YOUR impulse to someone else</td><td>"I don't hate them — THEY hate ME"</td></tr>
+        <tr><td><strong>Rationalization</strong></td><td>Create a logical excuse for an unacceptable behavior</td><td>"I didn't study because the test was unfair anyway"</td></tr>
+        <tr><td><strong>Denial</strong></td><td>Refuse to acknowledge a painful reality</td><td>Denying you have a drinking problem</td></tr>
+      </table>
+      <div class="study-block" style="margin-top:1rem;">
+        <strong>Terror Management Theory:</strong> Our awareness of death (mortality salience) creates existential anxiety. Defense? We deny death and cling to our worldview. Studies show that when reminded of their mortality, people become more hostile to those who challenge their beliefs. This is Freudian denial applied to death itself.
+      </div>
+      <div class="study-block">
+        <strong>False Consensus Effect (Projection study):</strong> People overestimate how many others share their opinions/behaviors. In one study, "extreme" people saw others as more extreme — projecting their own characteristics. Related to Projection.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Psychosexual Stages & the Oedipus/Electra Complex</h3>
+      <span class="card-tag">Freud</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <table class="nice">
+        <tr><th>Stage</th><th>Age</th><th>Focus</th><th>Fixation (if stuck)</th></tr>
+        <tr><td>Oral</td><td>0–18 mo</td><td>Mouth (sucking, teething)</td><td>Dependency, overeating, smoking</td></tr>
+        <tr><td>Anal</td><td>18–36 mo</td><td>Bowels/elimination</td><td>Orderliness or messiness</td></tr>
+        <tr><td>Phallic</td><td>3–6 yrs</td><td>Genitals; Oedipus/Electra</td><td>Vanity, recklessness</td></tr>
+        <tr><td>Latency</td><td>6–puberty</td><td>Sexual drives repressed</td><td>—</td></tr>
+        <tr><td>Genital</td><td>Puberty+</td><td>Mature sexual interest</td><td>—</td></tr>
+      </table>
+      <div class="definition" style="margin-top:1rem;">
+        <strong>Oedipus Complex (boys):</strong> Love for mother → jealousy of father → castration anxiety → identify with father → superego develops.<br>
+        <strong>Electra Complex (girls):</strong> Penis envy → desire for father → jealousy of mother → identify with mother → superego develops.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Fixation:</strong> Getting "stuck" at a stage because you had too little or too much gratification. Like stopping a video at one frame — development freezes there.
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-top:0.8rem;"><strong>Criticisms of Freud:</strong> Limited data set (mostly upper-class Viennese women), personal biases, concepts are vague and non-falsifiable (can explain anything, predicts nothing). "Sometimes a cigar is just a cigar." Legacy lives on through Neo-Freudians (Adler, Erikson, Horney) who emphasized relationships over instincts.</p>
+      <p style="font-size:0.88rem; margin-top:0.5rem;">Freud was originally trained as a <strong>neurologist</strong>. The Myers-Briggs Type Inventory is based on personality types from <strong>Carl Jung</strong> (Neo-Freudian), even though Jung didn't fully endorse such rigid categories.</p>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Personality Assessment — Tests & Their Problems</h3>
+      <span class="card-tag">Assessment</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="compare-grid">
+        <div class="compare-col">
+          <div class="compare-header">Structured Tests</div>
+          <div class="compare-body">
+            <ul class="bullets">
+              <li><strong>MMPI</strong> — 567 items (now 335), assesses psychopathology</li>
+              <li><strong>Myers-Briggs</strong> — Based on Jung; poor reliability (different results each time) and questionable validity</li>
+              <li><strong>CPI</strong> — California Psychological Inventory</li>
+            </ul>
+          </div>
+        </div>
+        <div class="compare-col">
+          <div class="compare-header">Projective Tests</div>
+          <div class="compare-body">
+            <ul class="bullets">
+              <li><strong>Rorschach Inkblot</strong> — Interpret ambiguous images; poor validity</li>
+              <li><strong>TAT</strong> (Thematic Apperception Test, Henry Murray) — Tell a story about ambiguous pictures; may reveal immediate feelings more than stable traits</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="study-block" style="margin-top:1rem;">
+        <strong>Illusory Correlation Study:</strong> Researchers mixed personality descriptions with specific drawings. Clinicians reported associations that didn't actually exist. Our brains see patterns even in noise — especially dangerous in clinical settings.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Barnum Effect:</strong> A personality description so broad and vague it applies to almost everyone. ("You sometimes doubt yourself, but you're also confident in some areas.") Explains why horoscopes feel accurate. Named after P.T. Barnum.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Trait Theory — The Big Five (OCEAN)</h3>
+      <span class="card-tag">Trait Theory</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <table class="nice">
+        <tr><th>Trait</th><th>High end</th><th>Low end</th></tr>
+        <tr><td><strong>O</strong>penness</td><td>Curious, creative, adventurous</td><td>Conventional, prefers routine</td></tr>
+        <tr><td><strong>C</strong>onscientiousness</td><td>Organized, disciplined, goal-driven</td><td>Flexible, impulsive, careless</td></tr>
+        <tr><td><strong>E</strong>xtraversion</td><td>Sociable, energized by people</td><td>Reserved, needs alone time</td></tr>
+        <tr><td><strong>A</strong>greeableness</td><td>Cooperative, trusting, empathetic</td><td>Competitive, critical, suspicious</td></tr>
+        <tr><td><strong>N</strong>euroticism</td><td>Emotionally unstable, anxious</td><td>Calm, emotionally resilient</td></tr>
+      </table>
+      <div class="study-block" style="margin-top:1rem;">
+        <strong>Mischel (1968) — Challenge to Trait Theory:</strong> Cross-situational consistency of behavior is actually low (r &lt; 0.30). People don't act the same "conscientious" way in every situation. The situation matters enormously — we underestimate this (FAE = Fundamental Attribution Error: blaming people's character when it's really the situation).
+      </div>
+      <div class="study-block">
+        <strong>Marshmallow Test (Mischel):</strong> Kids who could delay gratification (wait for 2 marshmallows instead of eating 1 now) grew up to have higher SAT scores and better outcomes. Predicts future success better than IQ alone.
+      </div>
+      <div class="study-block">
+        <strong>Maximizing vs. Satisficing (Schwartz & Ward):</strong> Maximizers try to find THE BEST option in many domains → more regret, less happiness. Satisficers find "good enough" and stop → happier. This supports trait theory because it shows stable individual differences in HOW MANY domains a trait manifests — maximizers don't maximize in EVERY domain either.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Markus & Kitayama (1991):</strong> Western cultures foster <strong>independent self</strong> (individual goals, autonomy). Eastern cultures foster <strong>interdependent self</strong> (group harmony, relationships). Personality assessment tools designed in the West may not transfer well globally.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     STRESS & HEALTH
+══════════════════════════════════════════════ -->
+<div class="panel" id="stress">
+  <div class="section-title">Stress & Health</div>
+  <div class="section-subtitle">Selye's GAS · HPA Axis · Immune System · Coping · Social Support</div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>What Is Stress? Selye's General Adaptation Syndrome</h3>
+      <span class="card-tag">Core Model</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        <strong>Stress</strong> = negative emotional experience when you feel you can't cope with demands. Event → Appraisal → Response. The appraisal step is crucial — two people can face the same event and have very different stress responses.
+      </div>
+      <div class="story-block">
+        Hans Selye accidentally discovered stress while injecting rats with a chemical — he found enlarged adrenal glands, shrunken lymph nodes, and bleeding ulcers. But then his <em>control group</em> (injected with a harmless saline solution that he kept dropping) showed the same effects. The ulcers weren't from the chemical — they were from the stress of being repeatedly dropped. He coined the term "stress" for psychology.
+      </div>
+      <p style="font-size:0.92rem; margin-bottom:0.8rem;"><strong>Selye's 3 Phases (GAS — General Adaptation Syndrome):</strong></p>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <div class="compare-header">1. Alarm</div>
+          <div class="compare-body">Body mobilizes resources. Adrenaline surges. Fight-or-flight activated. You're ready to act.</div>
+        </div>
+        <div class="compare-col">
+          <div class="compare-header">2. Resistance</div>
+          <div class="compare-body">Body copes with the ongoing stressor. Maintains high arousal but with effort. You adapt.</div>
+        </div>
+      </div>
+      <div class="compare-col" style="margin-top:0.8rem; border:1.5px solid var(--border); border-radius:5px; overflow:hidden;">
+        <div class="compare-header">3. Exhaustion</div>
+        <div class="compare-body">Reserves run out. Immune system weakens. Disease, breakdown, even death possible if stress is prolonged. This is when chronic stress does real damage.</div>
+      </div>
+      <div class="study-block" style="margin-top:1rem;">
+        <strong>Holmes & Rahe (1967) — Life Change Units:</strong> Ranked stressful life events by points. Death of spouse = 100. Marriage = even that is stressful (~50). Daily hassles add up too — and may be MORE damaging than big events because they require constant small actions. Major events accompanied by daily hassles are the worst combo.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>The Nervous System & HPA Axis</h3>
+      <span class="card-tag">Biology of Stress</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="compare-grid">
+        <div class="compare-col">
+          <div class="compare-header">Sympathetic NS ("Fight or Flight")</div>
+          <div class="compare-body">Heart speeds up · No digestion · Bladder relaxes · Ejaculation · Dilated pupils · Stress hormones released</div>
+        </div>
+        <div class="compare-col">
+          <div class="compare-header">Parasympathetic NS ("Rest & Digest")</div>
+          <div class="compare-body">Heart slows · Digestion resumes · Bladder contracts · Erection · Normal body functions restored</div>
+        </div>
+      </div>
+      <div class="definition" style="margin-top:1rem;">
+        <strong>HPA Axis</strong> = Hypothalamus → Pituitary → Adrenal glands. Releases <strong>cortisol</strong> (the main stress hormone). Chronic cortisol is the villain: high blood pressure, cardiovascular disease, diabetes, ulcers, slowed growth (psychosocial short stature in children).
+      </div>
+      <div class="story-block">
+        Fight-or-flight was great for running from predators — but terrible for a 3-hour exam or a difficult boss. Your body dumps cortisol as if you're about to sprint for your life, but you're just sitting there, digesting that anxiety for hours. Long-term, this wears out every organ system.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Tend-and-Befriend Response:</strong> Especially in women, stress triggers nurturing others (tending) and seeking social bonds (befriending) — not just fight-or-flight.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>How Stress Damages the Immune System</h3>
+      <span class="card-tag">Research</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <p style="font-size:0.92rem; margin-bottom:0.8rem;"><strong>Mechanisms of immune suppression:</strong></p>
+      <ul class="bullets">
+        <li>Poor health behaviors (worse diet, less sleep, more drinking)</li>
+        <li>Direct nerve innervation of immune structures</li>
+        <li>Hormonal suppression (cortisol directly suppresses immune cells)</li>
+      </ul>
+      <div class="study-block">
+        <strong>Dental Students:</strong> Scalpel wounds to the hard palate healed in 8 days during summer vacation vs. 11 days during midterms. Same wound, same person — stress slowed healing by 38%.<br><br>
+        <strong>Rhinovirus Study:</strong> High-stress people exposed to cold virus → 47% got sick. Low-stress people → 27% got sick. Stress nearly doubled vulnerability.<br><br>
+        <strong>Three Mile Island Residents:</strong> Even years after the nuclear accident, residents had fewer immune cells — chronic psychological stress caused lasting biological damage.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Personality, Explanatory Style & Coping</h3>
+      <span class="card-tag">Coping</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        <strong>Type A Personality:</strong> Competitive, time-pressured, hostile → higher risk of heart attack/stroke. The <em>hostile</em> component is the most dangerous element.
+      </div>
+      <div class="study-block">
+        <strong>Suppression Studies (Gross & Levenson):</strong> Suppressing emotions increases sympathetic arousal. Bad for your heart. For anger specifically, BOTH expression and suppression are harmful. Solution: don't get angry in the first place (emotion regulation upstream).
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Explanatory Style (Seligman):</strong> How you explain bad events to yourself. A pessimistic style = Internal ("it's my fault") + Stable ("it will always be this way") + Global ("it affects everything"). This predicts illness, accidents, and depression. Same as "depressive attributional style."
+      </div>
+      <div class="study-block">
+        <strong>Pennebaker — Writing About Trauma:</strong> Journaling or talking about trauma reduces stress and illness. Why? (1) Stops inhibiting emotion, (2) organizes thoughts into a narrative (narrative articulation gives you a sense of control and meaning).<br><br>
+        <strong>Langer & Rodin (1976) — Perceived Control:</strong> Nursing home residents given control over small things (a plant, when to watch a movie) had less depression, better health, and lived longer. Taking away control → depression and earlier death.<br><br>
+        <strong>Shelley Taylor — Positive Illusions:</strong> Healthy people have slightly unrealistic positive beliefs about themselves. HIV patients who held optimistic (even unrealistic) beliefs about their prognosis died 9 months later on average than "realistic" patients.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Sapolsky's stress buffers</strong> (from "Why Zebras Don't Get Ulcers"): Social support, predictability of the stressor, sense of control (even illusory), and the ability to release frustration.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Social Support:</strong> Low levels increase death risk. Breast cancer patients in a support group lived 18 months longer. Calms you, improves sleep, boosts immune function. Religion is correlated with longer life — promotes self-control, community bonds, hope, and often marriage (all buffers against stress).
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PSYCHOPATHOLOGY
+══════════════════════════════════════════════ -->
+<div class="panel" id="psychopathology">
+  <div class="section-title">Psychopathology</div>
+  <div class="section-subtitle">Schizophrenia · Anxiety · OCD · Mood Disorders · Bipolar · Drug Therapies</div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Prevalence vs. Incidence — Getting the Terms Right</h3>
+      <span class="card-tag">Epidemiology</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="compare-grid">
+        <div class="compare-col">
+          <div class="compare-header">Prevalence</div>
+          <div class="compare-body">How many people CURRENTLY have the disorder in a population over a given period. "Point prevalence" = right now. "Lifetime prevalence" = ever had it.</div>
+        </div>
+        <div class="compare-col">
+          <div class="compare-header">Incidence</div>
+          <div class="compare-body">Number of NEW cases appearing in a given time period. Rising incidence = more people getting it for the first time.</div>
+        </div>
+      </div>
+      <div class="story-block" style="margin-top:1rem;">
+        <strong>Chickenpox example:</strong> High prevalence (lots of people have had it), LOW incidence (not many new cases thanks to vaccines).<br>
+        <strong>Common cold:</strong> Low point prevalence (not everyone has one right now), HIGH incidence (many people get one each year).<br>
+        <strong>New viral disease:</strong> In the VERY early days — both prevalence AND incidence start low. Incidence may quickly skyrocket, but at first there are very few new cases.
+      </div>
+      <div class="definition">
+        <strong>Rosenhan Study (1973) — "On Being Sane in Insane Places":</strong> Pseudo-patients faked one symptom (hearing a voice say "thud") to get admitted to psychiatric hospitals. Once admitted, they acted normally — but were still treated as mentally ill by staff. Normal behaviors were reinterpreted through the lens of their diagnosis. Challenged how we diagnose mental illness.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Schizophrenia — The Full Picture</h3>
+      <span class="card-tag">Psychotic Disorder</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        <strong>Schizophrenia:</strong> A psychotic disorder (loss of reality testing) involving delusions, hallucinations, disorganized thinking, and disintegration of personality. Requires 2+ symptoms for 6+ months, including at least one from the "positive" category.
+      </div>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <div class="compare-header">Positive Symptoms (things added)</div>
+          <div class="compare-body">
+            <ul class="bullets">
+              <li><strong>Delusions</strong> — false beliefs (persecution, grandeur, control)</li>
+              <li><strong>Hallucinations</strong> — false sensory experiences (usually auditory)</li>
+              <li><strong>Disorganized speech</strong> — "word salad," loose associations</li>
+              <li><strong>Disorganized behavior</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="compare-col">
+          <div class="compare-header">Negative Symptoms (things absent)</div>
+          <div class="compare-body">
+            <ul class="bullets">
+              <li><strong>Flat affect</strong> — no emotional expression</li>
+              <li><strong>Alogia</strong> — reduced speech</li>
+              <li><strong>Avolition</strong> — inability to initiate goals</li>
+              <li>Social withdrawal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:0.92rem; margin:1rem 0 0.5rem;"><strong>Causes:</strong></p>
+      <ul class="bullets">
+        <li><strong>Dopamine hypothesis</strong> (Laborit, 1950s): Too much dopamine → schizophrenia symptoms. Amphetamines (raise dopamine) can cause schizophrenia-like states. Phenothiazines (block dopamine) = antipsychotic effect but cause Parkinson's-like side effects (too-low dopamine).</li>
+        <li>Glutamate? Enlarged brain ventricles? Excessive synaptic pruning during adolescence?</li>
+        <li>Hereditary component — genetics matter, but no single gene</li>
+        <li><strong>Expressed Emotion (EE)</strong> — critical, hostile family responses → higher relapse rates</li>
+        <li><strong>Diathesis-stress model:</strong> Biological predisposition + environmental stress = how/whether it appears</li>
+      </ul>
+      <div class="compare-grid" style="margin-top:1rem;">
+        <div class="compare-col">
+          <div class="compare-header">Chronic Schizophrenia</div>
+          <div class="compare-body">Appears in late adolescence/early adulthood. Episodes lengthen and recovery periods shorten over time. Worse prognosis.</div>
+        </div>
+        <div class="compare-col">
+          <div class="compare-header">Acute Schizophrenia</div>
+          <div class="compare-body">Can appear at any age, often triggered by trauma. Recovery is much more likely. Better prognosis.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Anxiety Disorders, OCD, and PTSD</h3>
+      <span class="card-tag">Anxiety</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        <strong>Anxiety</strong> = fear or apprehension without a specific, present target. <strong>Fear</strong> = has a specific target (that thing RIGHT THERE). Anxiety disorders involve excessive, maladaptive fear/anxiety.
+      </div>
+      <ul class="bullets">
+        <li><strong>Generalized Anxiety Disorder (GAD):</strong> Constant tension and autonomic arousal — worry about everything, nothing specific</li>
+        <li><strong>Panic Disorder:</strong> Unpredictable surges of intense terror — chest pain, choking, feeling of doom. Overactive SNS + catastrophic interpretation = panic attack → fear of the next attack</li>
+        <li><strong>Specific Phobia:</strong> Irrational, persistent fear of a specific object/situation</li>
+        <li><strong>Social Anxiety Disorder:</strong> Intense fear of social situations and embarrassment</li>
+        <li><strong>Agoraphobia:</strong> Fear of open/public spaces — often develops from panic disorder</li>
+      </ul>
+      <div class="definition" style="margin-top:1rem;">
+        <strong>OCD</strong> (now separate from anxiety in DSM-5): Obsessions (intrusive recurring thoughts) + Compulsions (ritualistic behaviors to neutralize the obsession). Brain areas: <strong>ACC</strong> (alarm center, hyperactive) + <strong>Striatum</strong> (decision-maker, stuck). Related disorders: body dysmorphic disorder, hoarding, trichotillomania (hair-pulling), excoriation (skin-picking).
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>PTSD:</strong> Haunting memories, nightmares, hypervigilance, social withdrawal, emotional numbness — lasting 4+ weeks after a traumatic experience.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Mood Disorders — Depression & Bipolar</h3>
+      <span class="card-tag">Mood</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        <strong>Major Depressive Disorder:</strong> 5+ symptoms for 2+ weeks, including depressed mood OR loss of pleasure. Annual prevalence ~6.5%, lifetime ~17%. Symptoms: sadness, hopelessness, loss of pleasure, cognitive slowness, weight/sleep changes.
+      </div>
+      <p style="font-size:0.92rem; margin:0.8rem 0 0.4rem;"><strong>Causes of depression:</strong></p>
+      <ul class="bullets">
+        <li><strong>Neurochemical:</strong> Low norepinephrine and/or serotonin</li>
+        <li><strong>Beck's Cognitive Triad:</strong> Negative thoughts about self, present experience, and future — a self-reinforcing loop of pessimism</li>
+        <li><strong>Seligman's Learned Helplessness:</strong> Repeated uncontrollable bad events → giving up. The attributional reformulation: Internal + Stable + Global response to bad events = depression</li>
+        <li><strong>Sex differences:</strong> Women are 2× more likely — hormones, explanatory style, life events, and rumination all contribute</li>
+      </ul>
+      <div class="study-block">
+        <strong>Nolen-Hoeksema — Rumination Study:</strong> Depressed people who were told to RUMINATE (think about their feelings, past, traits) for 8 minutes solved interpersonal problems poorly. Depressed people told to DISTRACT themselves performed AS WELL as non-depressed people. Rumination intensifies and prolongs depression — distraction breaks the cycle.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Bipolar Disorder (Manic Depression):</strong> ~3% of adults. Cycles between mania (racing thoughts, elevated/irritable mood, risky behavior, little sleep) and depression. 15% suicide rate. Highest heritability of mood disorders. <strong>Bipolar I</strong> = full mania. <strong>Bipolar II</strong> = hypomania + major depression. <strong>Rapid cycling</strong> = 4+ cycles/year.
+      </div>
+      <p style="font-size:0.88rem; margin-top:0.5rem;"><strong>DSM-5 note:</strong> Removed the "bereavement exclusion" — you can now be diagnosed with depression even if symptoms follow a loss like grief.</p>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Drug Therapies — The Pharmacology Cheat Sheet</h3>
+      <span class="card-tag">Drugs</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <table class="nice">
+        <tr><th>Disorder</th><th>Drug Class</th><th>Examples</th><th>Mechanism / Side Effects</th></tr>
+        <tr><td><strong>Schizophrenia</strong></td><td>Phenothiazines (antipsychotics)</td><td>Chlorpromazine (Thorazine), Clozapine</td><td>Block dopamine → antipsychotic. Too much blocking → Parkinson's-like tremors</td></tr>
+        <tr><td><strong>Bipolar</strong></td><td>Mood stabilizers</td><td>Lithium</td><td>Must monitor blood levels carefully; narrow therapeutic window. First drug of choice for bipolar.</td></tr>
+        <tr><td><strong>Depression</strong></td><td>MAO Inhibitors</td><td>—</td><td>Block enzyme that breaks down serotonin/NE/dopamine. Side effect: dangerous blood pressure spike</td></tr>
+        <tr><td><strong>Depression</strong></td><td>Tricyclics</td><td>—</td><td>Block reuptake of serotonin/NE. Side effects: dry mouth, constipation</td></tr>
+        <tr><td><strong>Depression / Anxiety / OCD</strong></td><td>SSRIs</td><td>Prozac, Paxil, Zoloft</td><td>Block serotonin reuptake selectively. Side effects: lowered sex drive, weight gain, possible akathisia, suicidal ideation (controversy)</td></tr>
+        <tr><td><strong>Treatment-resistant</strong></td><td>Psychedelics</td><td>Ketamine, psilocybin</td><td>Emerging treatments; alter consciousness and neural plasticity</td></tr>
+        <tr><td><strong>Last resort</strong></td><td>ECT</td><td>Electroconvulsive therapy</td><td>Brief electric current through anesthetized brain; effective for severe depression when nothing else works</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     THERAPY
+══════════════════════════════════════════════ -->
+<div class="panel" id="therapy">
+  <div class="section-title">Therapy</div>
+  <div class="section-subtitle">Psychoanalysis · Humanistic · Behavioral · Cognitive · Effectiveness</div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Types of Therapy — The Full Landscape</h3>
+      <span class="card-tag">Overview</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <table class="nice">
+        <tr><th>Type</th><th>Key Figure</th><th>Core Idea</th><th>Technique</th></tr>
+        <tr><td><strong>Psychoanalysis</strong></td><td>Freud</td><td>Unconscious conflicts drive symptoms; insight heals</td><td>Free association, dream analysis, resistance, transference, interpretation</td></tr>
+        <tr><td><strong>Psychodynamic</strong></td><td>Neo-Freudians</td><td>Shorter version; still unconscious focus</td><td>Interpersonal focus; less couch, more conversation</td></tr>
+        <tr><td><strong>Humanistic / Client-Centered</strong></td><td>Carl Rogers</td><td>People naturally grow when conditions are right</td><td>Active listening, unconditional positive regard, empathetic, non-directive</td></tr>
+        <tr><td><strong>Behavior Therapy</strong></td><td>Wolpe, Watson</td><td>Behaviors are learned — so they can be unlearned</td><td>Systematic desensitization, exposure therapy, aversive conditioning, token economy</td></tr>
+        <tr><td><strong>Cognitive Therapy</strong></td><td>Beck, Ellis</td><td>Thoughts between events and emotions determine feelings</td><td>Challenge automatic negative thoughts, cognitive restructuring</td></tr>
+        <tr><td><strong>CBT</strong></td><td>Beck + Wolpe</td><td>Combines cognitive + behavior approaches</td><td>Most evidence-based; tackles thoughts AND behaviors simultaneously</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Key Therapy Concepts — Rogers, Beck & Ellis</h3>
+      <span class="card-tag">Techniques</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        <strong>Carl Rogers — Person-Centered Therapy:</strong> The therapist provides <strong>unconditional positive regard</strong> (accepting the client without judgment), genuine empathy, and active listening. The client leads — the therapist doesn't impose an agenda. Goal: help clients discover their own insights and grow.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Aaron Beck — Cognitive Therapy:</strong> Identifies automatic negative thoughts and challenges them collaboratively. Best therapists work as a COLLABORATOR with the client — not as an authority figure. Beck's Cognitive Triad of depression: negative thoughts about self, world, and future.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Ellis — Rational Emotive Therapy (ABC model):</strong><br>
+        <strong>A</strong>ctivating event → <strong>B</strong>elief about event → <strong>C</strong>onsequence (emotion/behavior). Cognitive distortions include: all-or-nothing thinking, overgeneralization, mental filter (only see negatives), emotional reasoning ("I feel bad, therefore it IS bad"), should statements.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Systematic Desensitization (Wolpe):</strong> Pair relaxation with a gradually increasing anxiety hierarchy. Can't be anxious and relaxed at the same time. Works by counterconditioning — replacing fear response with calm response. Virtual reality exposure therapy does this digitally.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Transference (Psychoanalysis):</strong> Patient redirects feelings from past relationships onto the therapist. The therapist uses this to help the patient understand their emotional patterns.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-header">
+      <h3>Does Therapy Actually Work? — Evaluating Effectiveness</h3>
+      <span class="card-tag">Research</span>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="definition">
+        <strong>Threats to validity in therapy research:</strong>
+        <ul class="bullets" style="margin-top:0.5rem;">
+          <li><strong>Spontaneous remission:</strong> People naturally get better on their own → need a control group to isolate therapy's effect</li>
+          <li><strong>Placebo effect:</strong> The belief you're being helped can itself help → need a placebo control (e.g., EMDR = exposure + placebo)</li>
+          <li><strong>Bias effects:</strong> Therapist/client know what treatment they're getting → ideally double-blind; use treatment manuals for consistency</li>
+        </ul>
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Meta-analysis:</strong> Statistical technique that combines results from many studies to find an overall effect. The gold standard for determining whether therapy works.
+      </div>
+      <p style="font-size:0.92rem; margin: 0.8rem 0 0.4rem;"><strong>What works best for what:</strong></p>
+      <ul class="bullets">
+        <li><strong>CBT/Cognitive:</strong> Anxiety, panic disorder, PTSD, insomnia, depression</li>
+        <li><strong>Behavior therapy:</strong> Bed-wetting, specific phobias, compulsions, sexual dysfunctions</li>
+        <li><strong>Psychodynamic:</strong> Depression, anxiety</li>
+        <li><strong>TMS + Exercise + Psychotherapy:</strong> Also effective for depression</li>
+      </ul>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Therapeutic Alliance:</strong> The bond of trust between therapist and client is one of the strongest predictors of good outcomes — regardless of which type of therapy is used.
+      </div>
+      <div class="definition" style="margin-top:0.5rem;">
+        <strong>Future of clinical psychology (per lecture):</strong> Greatest progress will likely come from <strong>prevention</strong> of mental illness — catching problems early or stopping them before they start.
+      </div>
+      <p style="font-size:0.88rem; margin-top:0.8rem;"><strong>TMS (Transcranial Magnetic Stimulation):</strong> Repeated pulses of magnetic energy to stimulate/suppress brain areas. Used for treatment-resistant depression. Less invasive than ECT.<br>
+      <strong>Lobotomy:</strong> Historical — cut nerves connecting frontal lobes to emotion centers. No longer used.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     FLASHCARDS
+══════════════════════════════════════════════ -->
+<div class="panel" id="flashcards">
+  <div class="section-title">Flashcards</div>
+  <div class="section-subtitle">Click a card to reveal the answer · Use filters to focus on a topic</div>
+
+  <div class="fc-category-filter" id="fc-filters">
+    <button class="fc-filter-btn active" onclick="filterFlashcards('all', this)">All Topics</button>
+    <button class="fc-filter-btn" onclick="filterFlashcards('intelligence', this)">Intelligence</button>
+    <button class="fc-filter-btn" onclick="filterFlashcards('personality', this)">Personality</button>
+    <button class="fc-filter-btn" onclick="filterFlashcards('stress', this)">Stress</button>
+    <button class="fc-filter-btn" onclick="filterFlashcards('psychopathology', this)">Psychopathology</button>
+    <button class="fc-filter-btn" onclick="filterFlashcards('therapy', this)">Therapy</button>
+  </div>
+
+  <div class="flashcard-wrap" id="flashcard" onclick="flipCard()">
+    <div class="flashcard-inner">
+      <div class="flashcard-face fc-front">
+        <div class="fc-term" id="fc-term">Loading...</div>
+        <div id="fc-category-label" style="font-size:0.75rem; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-top:0.4rem;"></div>
+        <div class="fc-hint">Click to reveal answer</div>
+      </div>
+      <div class="flashcard-face fc-back">
+        <div class="fc-answer" id="fc-answer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-controls">
+    <button class="btn" onclick="prevCard()">← Prev</button>
+    <span class="fc-counter" id="fc-counter">1 / 30</span>
+    <button class="btn" onclick="nextCard()">Next →</button>
+  </div>
+  <div style="text-align:center; margin-top:0.5rem;">
+    <button class="btn gold" onclick="shuffleCards()">🔀 Shuffle</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     QUIZ
+══════════════════════════════════════════════ -->
+<div class="panel" id="quiz">
+  <div class="quiz-intro">
+    <h2>Practice Quiz</h2>
+    <p>50 questions modeled after your actual review sheet · Choose an answer to reveal an explanation</p>
+  </div>
+
+  <div class="quiz-progress-wrap">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-fill" style="width:0%"></div></div>
+    <div class="quiz-progress-label" id="quiz-progress-label">0 / 50 answered</div>
+  </div>
+
+  <div id="quiz-questions"></div>
+  <div class="score-card" id="score-card">
+    <div class="score-big" id="score-num">—</div>
+    <div class="score-label">out of 50 correct</div>
+    <div class="score-grade" id="score-grade"></div>
+    <p style="color:rgba(250,246,238,0.6); margin:1rem 0 1.5rem; font-size:0.9rem;" id="score-msg"></p>
+    <button class="btn gold" onclick="resetQuiz()">Retake Quiz</button>
+  </div>
+</div>
+
+</main>
+
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+// ── NAV ──
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── CARDS ──
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+
+// ── FLASHCARD DATA ──
+const allFlashcards = [
+  // Intelligence
+  {cat:'intelligence', term:'Validity (tests)', answer:'A test is valid if it measures what it claims to measure. SAT validity: r=0.5 with 1st-year GPA. Expensive prep programs threaten validity by measuring wealth, not ability.'},
+  {cat:'intelligence', term:'Reliability (tests)', answer:'A test is reliable if it gives consistent results on repeated administrations. SAT reliability: r=0.9 (very high). Key rule: an invalid test CAN be reliable. A valid test CANNOT be unreliable.'},
+  {cat:'intelligence', term:'Heritability (H)', answer:'Proportion of trait variation in a population due to genetics. H = Genes ÷ (Genes + Environment). As environmental variation increases, heritability decreases. Does NOT mean unchangeable.'},
+  {cat:'intelligence', term:'Flynn Effect', answer:'IQ scores have risen ~3 points per decade globally. Suggests environment (nutrition, education, abstract thinking) plays a major role. You can\'t explain a 30-point rise in one century with genetics alone.'},
+  {cat:'intelligence', term:'Stereotype Threat', answer:'Worrying about confirming a negative stereotype about your group can actively harm test performance. Even asking someone to identify their race before a test can hurt scores (Steele, 1999).'},
+  {cat:'intelligence', term:'Fluid Intelligence (Gf)', answer:'The ability to reason quickly and abstractly in new situations. Tends to DECREASE with age. Example: solving a novel puzzle you\'ve never seen before.'},
+  {cat:'intelligence', term:'Crystallized Intelligence (Gc)', answer:'Accumulated knowledge and verbal skills built over a lifetime. Tends to INCREASE with age. Example: having a large vocabulary from years of reading.'},
+  {cat:'intelligence', term:'Gardner\'s 8 Intelligences', answer:'Linguistic, Logical-Mathematical, Spatial, Musical, Bodily-Kinesthetic, Interpersonal, Intrapersonal, Naturalist. Challenges the idea that a single IQ number captures all of intelligence.'},
+  {cat:'intelligence', term:'Sternberg\'s 3 Intelligences', answer:'Analytical (book smart, predicts grades), Creative (innovative, adapts to new situations), Practical (street smart, real-world problem solving). A more complete picture of real-world success.'},
+  {cat:'intelligence', term:'Standard Deviation & SAT', answer:'SAT: Mean=500, SD=100. Scoring 600 = 1 SD above mean = 84th percentile (16% scored higher). Scoring 400 = 16th percentile. The 68-95-99.7 rule applies to this normal distribution.'},
+  // Personality
+  {cat:'personality', term:'Id', answer:'Freud\'s term for the unconscious, pleasure-seeking, base drive system. Wants immediate gratification — no logic, no morals. Present from birth. Think of a toddler screaming for candy.'},
+  {cat:'personality', term:'Ego', answer:'The reality principle. Mediates between the id\'s demands and real-world constraints. Develops early in life. The rational negotiator — "we want that, but we have to wait."'},
+  {cat:'personality', term:'Superego', answer:'The conscience. Develops after the Oedipus/Electra complex. Represents internalized moral standards from parents and society. The "should" voice in your head.'},
+  {cat:'personality', term:'Defense Mechanisms', answer:'Unconscious ego strategies to manage anxiety from unacceptable id impulses. Key ones: Repression (primary), Displacement, Sublimation, Reaction Formation, Projection, Rationalization, Denial.'},
+  {cat:'personality', term:'Projection', answer:'Attributing your own unacceptable impulses or feelings to someone else. "I don\'t hate them — THEY hate me." Related to the False Consensus Effect (overestimating how many people share your views).'},
+  {cat:'personality', term:'Terror Management Theory', answer:'Our awareness of death causes existential anxiety. We manage this by denying death and strongly defending our worldview. When reminded of mortality, people become hostile to those with different beliefs. Best associated with the defense mechanism of DENIAL.'},
+  {cat:'personality', term:'Big Five (OCEAN)', answer:'Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism. The most empirically supported personality framework. These 5 traits are found across cultures and show reasonable stability over time.'},
+  {cat:'personality', term:'Mischel\'s Challenge to Trait Theory', answer:'Cross-situational consistency in behavior is low (r < 0.30). People don\'t act the same way across all situations. We underestimate the power of situations (Fundamental Attribution Error). Resolution: traits interact with situations.'},
+  {cat:'personality', term:'Marshmallow Test (Mischel)', answer:'Kids who delayed gratification (waited for 2 marshmallows) showed better outcomes years later — including higher SAT scores. Delay of gratification is part of social cognitive theory: response tendencies in specific situations.'},
+  {cat:'personality', term:'Barnum Effect', answer:'A personality description so broad it feels personally accurate to almost everyone. ("You sometimes doubt yourself.") Named after P.T. Barnum. Explains why horoscopes feel accurate — they\'re vague enough to apply to anyone.'},
+  {cat:'personality', term:'Maximizing vs. Satisficing', answer:'Maximizers seek the best option across many domains → more regret and unhappiness. Satisficers find "good enough" and stop → happier. Maximizers don\'t maximize in EVERY domain — they just do it in MORE domains than satisficers.'},
+  {cat:'personality', term:'Oedipus Complex', answer:'Freud\'s theory: boys develop sexual feelings for their mother, fear castration by their father, and resolve this by identifying with their father → superego forms. Resolution also represses sexual drives.'},
+  // Stress
+  {cat:'stress', term:'General Adaptation Syndrome (GAS)', answer:'Selye\'s 3-phase stress response: (1) Alarm — mobilize resources, (2) Resistance — cope with ongoing stressor, (3) Exhaustion — reserves depleted, immune system weakens, disease possible. Discovered through rat experiments.'},
+  {cat:'stress', term:'HPA Axis', answer:'Hypothalamus → Pituitary → Adrenal glands. Releases CORTISOL (the main chronic stress hormone). Chronic cortisol causes high blood pressure, cardiovascular disease, diabetes, ulcers, and slowed growth in children.'},
+  {cat:'stress', term:'Explanatory Style (Seligman)', answer:'How you explain bad events to yourself. Pessimistic = Internal + Stable + Global = "It\'s my fault, it will always be this way, it affects everything." Predicts depression, illness, accidents, and early death.'},
+  {cat:'stress', term:'Pennebaker — Writing About Trauma', answer:'Journaling or talking about trauma reduces stress and improves health outcomes. Works because: (1) stops emotional inhibition, (2) creates a narrative (organizing thoughts gives a sense of meaning and control).'},
+  {cat:'stress', term:'Langer & Rodin (1976)', answer:'Nursing home residents given small amounts of control (choosing a plant, deciding when to watch a movie) had less depression, better health, and longer lives than residents who had no control. Perceived control is vital.'},
+  {cat:'stress', term:'Positive Illusions (Shelley Taylor)', answer:'Healthy people hold slightly unrealistic positive beliefs about themselves. HIV patients with optimistic (even unrealistically optimistic) expectations died 9 months later on average than those with "realistic" expectations.'},
+  {cat:'stress', term:'Type A Personality', answer:'Competitive, time-pressured, hostile → significantly higher risk of heart attack and stroke. The HOSTILE component is the most dangerous predictor of cardiovascular disease.'},
+  {cat:'stress', term:'Suppression (Gross & Levenson)', answer:'Suppressing emotions increases sympathetic arousal — bad for the nervous system. For anger, BOTH expression and suppression are harmful. Best solution: regulate emotions upstream (don\'t let anger escalate).'},
+  // Psychopathology
+  {cat:'psychopathology', term:'Prevalence vs. Incidence', answer:'Prevalence = how many currently have the disorder. Incidence = new cases in a time period. High prevalence / low incidence = chickenpox. High incidence / low prevalence = common cold. Both start low in a brand-new disease.'},
+  {cat:'psychopathology', term:'Schizophrenia — Positive Symptoms', answer:'Symptoms that ADD something: delusions (false beliefs of persecution/grandeur), hallucinations (false sensory experiences, usually auditory), disorganized speech ("word salad"), disorganized behavior.'},
+  {cat:'psychopathology', term:'Schizophrenia — Negative Symptoms', answer:'Symptoms that REMOVE something present in healthy people: flat affect (no emotional expression), alogia (reduced speech), avolition (inability to start goals), social withdrawal.'},
+  {cat:'psychopathology', term:'Dopamine Hypothesis (Schizophrenia)', answer:'Schizophrenia involves overabundance of dopamine. Evidence: amphetamines (raise dopamine) cause psychosis-like states; phenothiazines (block dopamine) reduce psychosis but cause Parkinson\'s-like side effects from too-low dopamine.'},
+  {cat:'psychopathology', term:'Diathesis-Stress Model', answer:'Mental illness requires BOTH a biological predisposition (diathesis) AND environmental stress (trigger). Neither alone is sufficient for most disorders. Explains why not everyone with genetic risk develops the disorder.'},
+  {cat:'psychopathology', term:'Beck\'s Cognitive Triad of Depression', answer:'Three negative thought patterns: about SELF ("I\'m worthless"), about PRESENT EXPERIENCE ("everything is terrible"), and about the FUTURE ("things will never improve"). These reinforce each other in a downward spiral.'},
+  {cat:'psychopathology', term:'Bipolar Disorder', answer:'Cycles between mania (racing thoughts, elevated/irritable mood, risky behavior, reduced sleep need) and depression. ~3% of adults. 15% suicide rate. High heritability. First-line treatment: Lithium (monitor blood levels).'},
+  {cat:'psychopathology', term:'Rumination vs. Distraction (Nolen-Hoeksema)', answer:'Depressed people who ruminate (think about feelings/past/traits) solve problems poorly and feel worse. Depressed people who distract themselves perform as well as non-depressed people. Distraction breaks the depressive cycle.'},
+  {cat:'psychopathology', term:'OCD Brain Areas', answer:'ACC (Anterior Cingulate Cortex) = alarm center, hyperactive in OCD. Striatum = the "decider," gets stuck. SSRIs help reduce obsessive-compulsive symptoms. Now classified separately from anxiety disorders in DSM-5.'},
+  {cat:'psychopathology', term:'Expressed Emotion (EE)', answer:'Critical, hostile, and emotionally over-involved responses from family members toward someone with schizophrenia. High EE environments predict significantly higher relapse rates for schizophrenia.'},
+  // Therapy
+  {cat:'therapy', term:'Unconditional Positive Regard (Rogers)', answer:'A caring, accepting, non-judgmental attitude from therapist to client. Carl Rogers believed this essential for clients to develop self-awareness and self-acceptance. Core of client-centered (person-centered) therapy.'},
+  {cat:'therapy', term:'Systematic Desensitization (Wolpe)', answer:'Exposure therapy: pair progressive relaxation with a gradually increasing hierarchy of anxiety-provoking stimuli. You can\'t be relaxed and anxious simultaneously — calm replaces fear response. Used for specific phobias.'},
+  {cat:'therapy', term:'ABC Model (Ellis)', answer:'A = Activating event, B = Belief about event, C = Consequence (emotional/behavioral). It\'s not the event that causes distress — it\'s the BELIEF. Rational Emotive Therapy challenges irrational beliefs.'},
+  {cat:'therapy', term:'Spontaneous Remission', answer:'People sometimes get better on their own without treatment. Any study of therapy effectiveness needs a control group that receives no treatment to isolate therapy\'s actual effect beyond natural recovery.'},
+  {cat:'therapy', term:'Therapeutic Alliance', answer:'The bond of trust and mutual understanding between therapist and client. One of the strongest predictors of positive therapy outcomes — regardless of therapy type. Works best as a collaborative relationship.'},
+  {cat:'therapy', term:'Token Economy', answer:'Operant conditioning in therapy: tokens (rewards) given for desired behaviors, exchangeable for privileges. Example: chore chart → allowance. Used in schools, psychiatric units, and behavioral programs.'},
+  {cat:'therapy', term:'TMS (Transcranial Magnetic Stimulation)', answer:'Repeated pulses of magnetic energy to stimulate or suppress brain activity. Used for treatment-resistant depression. Less invasive than ECT; doesn\'t require anesthesia.'},
+  {cat:'therapy', term:'ECT (Electroconvulsive Therapy)', answer:'Brief electric current through the brain of an anesthetized person. Last resort for severe, treatment-resistant depression. Despite its scary reputation, it is effective when nothing else works.'},
+  {cat:'therapy', term:'Evidence-Based Practice', answer:'Clinical decision making that integrates best available research + clinical expertise + client characteristics and preferences. Not just following one school of therapy — matching the right approach to the right person.'},
+  {cat:'therapy', term:'Meta-Analysis', answer:'A statistical procedure that combines results from many studies to reach an overall conclusion. The gold standard for determining whether a therapy works — pooling all available evidence for maximum power.'},
+];
+
+let currentDeck = [...allFlashcards];
+let fcIndex = 0;
+
+function loadCard() {
+  const card = currentDeck[fcIndex];
+  document.getElementById('fc-term').textContent = card.term;
+  document.getElementById('fc-answer').textContent = card.answer;
+  document.getElementById('fc-category-label').textContent = card.cat;
+  document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${currentDeck.length}`;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function nextCard() {
+  fcIndex = (fcIndex + 1) % currentDeck.length;
+  loadCard();
+}
+
+function prevCard() {
+  fcIndex = (fcIndex - 1 + currentDeck.length) % currentDeck.length;
+  loadCard();
+}
+
+function shuffleCards() {
+  currentDeck.sort(() => Math.random() - 0.5);
+  fcIndex = 0;
+  loadCard();
+}
+
+function filterFlashcards(cat, btn) {
+  document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentDeck = cat === 'all' ? [...allFlashcards] : allFlashcards.filter(c => c.cat === cat);
+  fcIndex = 0;
+  loadCard();
+}
+
+loadCard();
+
+// ── QUIZ DATA ──
+const quizData = [
+  // INTELLIGENCE (10)
+  {q:"If you score a 600 on one section of the SAT (mean=500, SD=100), approximately what percentage of test-takers scored higher than you?", opts:["A. 32%","B. 16%","C. 5%","D. 2.5%"], ans:1, exp:"600 is exactly 1 standard deviation above the mean. By the 68-95-99.7 rule, 68% of scores fall within ±1 SD, leaving 32% outside. Since the distribution is symmetric, 16% fall above +1 SD. So approximately 16% outperformed you."},
+  {q:"The existence of expensive SAT prep programs and private tutoring represents a threat to the __________ of the SAT.", opts:["A. Validity only","B. Reliability only","C. Both validity and reliability","D. Neither"], ans:2, exp:"These programs threaten validity (the test may measure wealth/access rather than ability) AND reliability (a student who scores poorly, gets tutoring, and retakes the test may get an 'artificially' higher score — inconsistency is a reliability problem)."},
+  {q:"Which of the following is TRUE about validity and reliability?", opts:["A. An invalid test cannot be reliable","B. A reliable test is always valid","C. An unreliable test cannot be valid","D. Validity and reliability are the same thing"], ans:2, exp:"You cannot have validity without reliability — if a test gives inconsistent results, it can't reliably measure what it's supposed to. However, a test CAN be reliable (consistent) without being valid (measuring the right thing). A broken scale that always says 200 lbs is reliable but not valid."},
+  {q:"The Flynn Effect refers to:", opts:["A. Declining SAT scores over the past 30 years","B. The finding that IQ scores have risen approximately 3 points per decade globally","C. The heritability of intelligence across generations","D. The genetic basis of the g-factor"], ans:1, exp:"The Flynn Effect is the well-documented rise in average IQ scores of about 3 points per decade across the 20th century. This rise is too fast to be explained by genetics alone — environmental factors like better nutrition, education, and increased abstract thinking are the likely causes."},
+  {q:"Which study demonstrated that subtly priming 'Asian' vs. 'female' identity in Asian-American women changed their math test performance?", opts:["A. Steele (1999)","B. Shih et al. (1999)","C. Rosenthal (1968)","D. Dweck (growth mindset)"], ans:1, exp:"Shih et al. (1999) showed that when Asian-American women had their 'Asian' identity primed, their math scores went UP (leveraging a positive stereotype). When their 'female' identity was primed, scores went DOWN (due to negative stereotype). Subtle priming worked better than obvious priming."},
+  {q:"According to the CHC theory of intelligence, the ability to reason quickly and abstractly in novel situations is called:", opts:["A. Crystallized Intelligence (Gc)","B. General Intelligence (g)","C. Fluid Intelligence (Gf)","D. Practical Intelligence"], ans:2, exp:"Fluid Intelligence (Gf) is the ability to reason quickly and abstractly, especially in new situations — it's 'on-the-spot' thinking. Crystallized Intelligence (Gc) is accumulated knowledge and skills. Gf tends to decline with age while Gc tends to increase."},
+  {q:"A fixed vs. growth mindset was studied by:", opts:["A. Flynn","B. Dweck","C. Gardner","D. Spearman"], ans:1, exp:"Carol Dweck's research showed that students with a 'growth mindset' (believing intelligence can grow with effort) actually achieved more than those with a 'fixed mindset' (believing intelligence is set at birth). The Rosenthal study (1968) showed similar effects — expectations change outcomes."},
+  {q:"Which is NOT one of Gardner's 8 Multiple Intelligences?", opts:["A. Bodily-Kinesthetic","B. Analytical","C. Intrapersonal","D. Naturalist"], ans:1, exp:"'Analytical' is from Sternberg's theory of three intelligences (Analytical, Creative, Practical) — not Gardner's. Gardner's 8 are: Linguistic, Logical-Mathematical, Spatial, Musical, Bodily-Kinesthetic, Interpersonal, Intrapersonal, and Naturalist."},
+  {q:"Heritability (H) is best described as:", opts:["A. The degree to which a trait is genetically determined for an individual","B. The proportion of trait variation in a population attributable to genetic differences","C. The percentage of a trait that cannot be changed by the environment","D. A measure of how similar identical twins are"], ans:1, exp:"Heritability is a POPULATION-level statistic — it tells you how much of the variation between people in a group is due to genetic differences vs. environmental differences. It says NOTHING about how much of an individual's trait is due to genes vs. environment."},
+  {q:"Stereotype threat can harm academic performance by:", opts:["A. Directly lowering a person's innate cognitive ability","B. Consuming mental bandwidth with anxiety about confirming the stereotype","C. Changing the difficulty of the test questions","D. Increasing IQ scores through enhanced motivation"], ans:1, exp:"Stereotype threat doesn't change ability — it diverts cognitive resources. When you're worried about confirming a negative stereotype, part of your working memory is tied up in monitoring that anxiety instead of solving problems. It's a mental bandwidth drain."},
+
+  // PERSONALITY (10)
+  {q:"One key difference between Freud's approach and that of the Neo-Freudians was:", opts:["A. An emphasis on internal conflicts","B. An emphasis on unconscious motivations","C. An emphasis on an early drive for sexual experiences","D. An emphasis on dream analysis"], ans:2, exp:"Neo-Freudians like Adler, Erikson, and Horney kept Freud's focus on internal conflicts and unconscious motivations — but rejected his emphasis on libido (sexual drive) as the primary force. They instead emphasized interpersonal relationships and social factors."},
+  {q:"The Myers-Briggs Type Inventory is based on personality types identified by:", opts:["A. Sigmund Freud","B. Carl Jung","C. Erik Erikson","D. Alfred Adler"], ans:1, exp:"Carl Jung, a Neo-Freudian who broke with Freud, identified psychological types (introvert/extrovert, thinking/feeling, sensing/intuiting, judging/perceiving). The MBTI operationalized these — even though Jung himself apparently didn't fully endorse such rigid categorical types."},
+  {q:"Research on Terror Management Theory is most closely associated with which defense mechanism?", opts:["A. Repression","B. Denial","C. Projection","D. Displacement"], ans:1, exp:"Terror Management Theory proposes that we manage death anxiety by denying our mortality and clinging to worldviews that give us symbolic immortality. This is the defense mechanism of DENIAL — specifically, denial of death. (Repression is more about pushing general uncomfortable feelings into the unconscious.)"},
+  {q:"Freud was originally trained as a:", opts:["A. Psychiatrist","B. Psychologist","C. Neurologist","D. Philosopher"], ans:2, exp:"Freud earned his medical degree and specialized in neurology before pivoting to psychological theory and therapy. This background influenced his biological thinking about drives and the nervous system."},
+  {q:"The concept of maximizing vs. satisficing may best support trait theory by:", opts:["A. Showing high cross-situational consistency for personality traits","B. Showing the FAE doesn't apply to personality","C. Showing individual differences in the NUMBER of domains in which a trait manifests","D. Proving that environment matters more than traits"], ans:2, exp:"Maximizers don't maximize in EVERY situation — so it's not perfect cross-situational consistency. But they DO maximize in more domains than satisficers, showing stable individual differences in HOW MANY domains a tendency shows up. This is evidence of a stable personality trait expressed variably."},
+  {q:"Bandura's work on observational learning and Mischel's work on delay of gratification are both examples of:", opts:["A. Trait Theory","B. Psychoanalytic Theory","C. Social Cognitive Theory","D. Humanistic Theory"], ans:2, exp:"Social Cognitive Theory (Bandura & Mischel) emphasizes that behavior arises from personal response tendencies in specific situational contexts — it's learned through observation and shaped by cognitive factors like expectancy and self-efficacy. Both men focused on how the situation and cognition interact with behavior."},
+  {q:"The Thematic Apperception Test (TAT) was designed by:", opts:["A. B.F. Skinner","B. Henry Murray","C. Carl Rogers","D. Walter Mischel"], ans:1, exp:"Henry Murray designed the TAT — ambiguous pictures that people narrate stories about, theoretically revealing unconscious needs and feelings. Henry Murray is also infamous for running a disturbing experiment on Harvard undergraduates that included Ted Kaczynski (the Unabomber)."},
+  {q:"The 'Barnum Effect' refers to:", opts:["A. The tendency to overestimate one's own intelligence","B. A personality description so broad it seems to apply to everyone","C. The false consensus effect in group settings","D. Projecting one's own traits onto ambiguous situations"], ans:1, exp:"The Barnum Effect (also called the Forer Effect) is the tendency to accept vague personality descriptions as uniquely accurate for oneself. Named after P.T. Barnum's alleged saying 'there's a sucker born every minute.' Explains why people believe in horoscopes and vague personality tests."},
+  {q:"According to Mischel (1968), the correlation for cross-situational behavioral consistency is approximately:", opts:["A. r = 0.80","B. r = 0.50","C. r = 0.30 or less","D. r = 0.10"], ans:2, exp:"Mischel's landmark 1968 review found that the correlation between behavior in different situations for the same trait was typically below 0.30 — much lower than trait theorists assumed. This challenged the idea that people have strong, consistent personality traits that determine behavior regardless of situation."},
+  {q:"Markus & Kitayama (1991) found cultural differences in the concept of self, specifically:", opts:["A. Eastern cultures tend to emphasize independent self; Western cultures emphasize interdependent self","B. Western cultures emphasize independent self; Eastern cultures emphasize interdependent self","C. Both Western and Eastern cultures equally value independent self","D. Self-concept does not vary significantly across cultures"], ans:1, exp:"Western (particularly American) cultures foster an INDEPENDENT self — individual goals, autonomy, uniqueness. Eastern (particularly East Asian) cultures foster an INTERDEPENDENT self — group harmony, relationships, social roles. Personality tests developed in the West may not translate cross-culturally."},
+
+  // STRESS (10)
+  {q:"Activation of the HPA axis results in the release of:", opts:["A. Adrenaline","B. Epinephrine","C. Cortisol","D. Serotonin"], ans:2, exp:"The HPA Axis (Hypothalamus → Pituitary → Adrenal glands) releases CORTISOL, the primary chronic stress hormone. While the adrenal glands also release adrenaline/epinephrine via the sympathetic nervous system (fight-or-flight), the HPA axis specifically produces cortisol."},
+  {q:"A pessimistic explanatory style is essentially equivalent to:", opts:["A. An external, unstable, specific response to negative events","B. An internal, stable, global explanatory style for negative events","C. A depressive attributional style for positive events","D. B and C only"], ans:1, exp:"Seligman's pessimistic explanatory style = Internal ('it's my fault'), Stable ('it will always be this way'), Global ('it affects everything') in response to BAD events. This is identical to what's called a 'depressive attributional style.' It predicts depression, colds, accidents, and early death."},
+  {q:"According to Sapolsky ('Why Zebras Don't Get Ulcers'), factors that buffer the effects of stress include:", opts:["A. Social support only","B. Predictability of the stressor only","C. Illusory control of the stressor only","D. All of the above"], ans:3, exp:"Sapolsky identified multiple stress buffers: social support, predictability of the stressor (knowing when it's coming reduces arousal), perceived/illusory control (even believing you have control helps), and outlets for frustration. All three in option D are legitimate buffers."},
+  {q:"According to the text, religiosity may be correlated with longer life expectancy because:", opts:["A. Religion promotes self-control","B. Religion encourages social bonds and marriage","C. Religious individuals have greater hope","D. All of the above"], ans:3, exp:"Religious attendance correlates with longer life for multiple reasons: it promotes self-control, encourages stable social relationships and marriage (both reduce stress), provides a sense of hope and meaning, and creates a community support network — all known stress buffers."},
+  {q:"In the Pennebaker writing study, writing about trauma reduced stress PRIMARILY because:", opts:["A. It allowed suppression of negative emotions","B. It stopped inhibiting emotions AND helped organize thoughts into a narrative","C. It replaced ruminative thinking with distraction","D. It increased cortisol production beneficially"], ans:1, exp:"Pennebaker found two mechanisms: (1) allowing emotional expression instead of inhibiting it relieves physiological stress, and (2) the act of writing forces you to create a coherent narrative — giving structure and meaning to chaotic experiences (narrative articulation)."},
+  {q:"In the dental student wound healing study, wounds healed in:", opts:["A. 8 days during midterms, 11 days during vacation","B. 11 days during midterms, 8 days during vacation","C. The same rate regardless of stress","D. 6 days during vacation, 14 days during midterms"], ans:1, exp:"The scalpel wounds to dental students' hard palates healed in 8 days during summer vacation and 11 days during midterm season — a 38% slowdown in healing due to academic stress. Same wound, same people — stress demonstrably impaired immune function."},
+  {q:"Hans Selye coined the term 'stress' after discovering that rats showed physical damage (ulcers, enlarged adrenal glands) due to:", opts:["A. The chemical injection he was studying","B. A particular virus in the lab","C. The stress of being repeatedly mishandled during the experiment","D. Overcrowding in their cages"], ans:2, exp:"Selye's control group, which received only harmless saline injections, showed the same physical damage as his experimental group. He realized the ulcers, enlarged adrenal glands, and shrunken lymph nodes were caused by the stress of being repeatedly dropped and mishandled — not any chemical."},
+  {q:"In the rhinovirus (common cold) study, people in HIGH-stress conditions who were exposed to the virus:", opts:["A. Had the same infection rate as low-stress people","B. Got sick at a rate of 27%","C. Got sick at a rate of 47%","D. Were completely immune due to heightened alertness"], ans:2, exp:"High-stress individuals had a 47% infection rate after rhinovirus exposure vs. 27% for low-stress individuals. Stress nearly doubled vulnerability to the common cold by suppressing immune function through cortisol and poor health behaviors."},
+  {q:"The 'tend-and-befriend' response to stress is:", opts:["A. Exclusive to men under extreme stress","B. A stress response, especially common in women, involving nurturing others and seeking social support","C. The same as the fight-or-flight response","D. A learned coping mechanism from therapy"], ans:1, exp:"The tend-and-befriend response (described by Taylor) contrasts with fight-or-flight. Under stress, particularly women (though not exclusively) tend to others and bond with social groups. This is linked to oxytocin release and may be evolutionarily advantageous for protecting offspring."},
+  {q:"Shelley Taylor's research on 'positive illusions' found that:", opts:["A. Realistic thinking about one's disease always leads to better outcomes","B. HIV patients with optimistic expectations lived 9 months longer on average than 'realistic' patients","C. Positive illusions lead to dangerous risk-taking behavior","D. Healthy people and sick people both benefit from pessimism"], ans:1, exp:"Taylor found that healthy people naturally maintain slightly unrealistic positive self-views. More dramatically, HIV patients who maintained optimistic (even unrealistic) beliefs about their prognosis died an average of 9 months LATER than those with accurate/realistic expectations. Hope isn't just comforting — it's biologically beneficial."},
+
+  // PSYCHOPATHOLOGY (10)
+  {q:"Which of the following is associated with the HIGHEST heritability estimate?", opts:["A. Major Depressive Disorder","B. Generalized Anxiety Disorder","C. Bipolar Disorder","D. Specific Phobia"], ans:2, exp:"Bipolar Disorder has one of the highest heritability estimates of any mental illness — estimated around 60-80% in twin studies. MZ twins show much higher concordance than DZ twins for bipolar disorder compared to other mood/anxiety disorders."},
+  {q:"In the very early days of a brand-new aggressive viral disease, the point prevalence is likely ___; the incidence is most likely ___.", opts:["A. Low; low","B. Low; high","C. High; high","D. High; low"], ans:0, exp:"In the earliest days of a new disease, there are very few cases total (low prevalence) AND very few NEW cases yet (low incidence). The incidence may rapidly become high as the disease spreads, but at the very beginning, both measures start low."},
+  {q:"'Word salad' — a disorganized string of random words — is most likely seen in a person suffering from:", opts:["A. Major Depressive Disorder","B. Generalized Anxiety Disorder","C. Schizophrenia","D. Bipolar disorder (manic phase)"], ans:2, exp:"'Word salad' is a form of severely disorganized speech — a hallmark positive symptom of Schizophrenia. It represents loose associations and thought disorganization (the 'thought disorder' component). While manic speech can be pressured and rapid, it typically retains more coherence than true word salad."},
+  {q:"Which of the following are NEGATIVE symptoms associated with schizophrenia?", opts:["A. Delusions","B. Hallucinations","C. Flat affect, alogia, avolition","D. Disorganized speech"], ans:2, exp:"Negative symptoms are things ABSENT or reduced compared to typical functioning: flat affect (no emotional expression), alogia (reduced speech), avolition (lack of goal-directed behavior), social withdrawal. Delusions, hallucinations, and disorganized speech are all POSITIVE symptoms (things added)."},
+  {q:"The Rosenhan study (1973) demonstrated that:", opts:["A. Pseudopatients faking symptoms were quickly identified by trained staff","B. Normal behaviors were interpreted as pathological once a person was labeled mentally ill","C. Mental hospitals successfully treated pseudopatients","D. IQ and mental illness are inversely correlated"], ans:1, exp:"Rosenhan's pseudopatients faked one symptom (hearing 'thud') to gain admission, then acted completely normally. Staff continued to interpret their behaviors through the lens of their diagnosis — normal behaviors were seen as symptoms. This revealed how powerful diagnostic labels can be in shaping perception."},
+  {q:"Which drug class used to treat schizophrenia can produce Parkinson's-like side effects?", opts:["A. Lithium","B. SSRIs","C. Phenothiazines (e.g., Thorazine/Chlorpromazine)","D. Tricyclics"], ans:2, exp:"Phenothiazines (antipsychotics) work by BLOCKING dopamine receptors. While this reduces psychotic symptoms (dopamine overactivity), blocking too much dopamine mimics the condition in Parkinson's disease (which is caused by dopamine loss in motor areas) — causing tremors and movement rigidity."},
+  {q:"Despite potential side effects, the first drug of choice for bipolar disorder is still typically:", opts:["A. Prozac (an SSRI)","B. Thorazine (a phenothiazine)","C. Lithium","D. Aspirin"], ans:2, exp:"Lithium remains the gold standard for bipolar disorder despite requiring careful blood level monitoring. Blood levels must be checked regularly because the therapeutic range is narrow — too little has no effect; too much is toxic. It stabilizes mood by affecting sodium transport in nerve cells."},
+  {q:"Self-focused rumination in depression has been found to:", opts:["A. Improve problem-solving by increasing self-awareness","B. Intensify and prolong depressed mood while worsening problem-solving","C. Have no significant effect on depression duration","D. Help people process trauma effectively"], ans:1, exp:"Nolen-Hoeksema's research showed rumination — dwelling on feelings, past events, and personal traits — intensifies depressed mood AND produces worse solutions to interpersonal problems. Distraction breaks this cycle and restores problem-solving ability to near-normal levels."},
+  {q:"According to the diathesis-stress model, mental illness:", opts:["A. Is caused solely by biological factors","B. Is caused solely by environmental stressors","C. Requires both biological predisposition AND environmental stress to manifest","D. Cannot be predicted by genetics at all"], ans:2, exp:"The diathesis-stress model proposes that mental illness results from the interaction of a biological predisposition (diathesis = vulnerability, often genetic) and environmental stressors (triggers). Neither alone is sufficient for most people. This explains why identical twins don't always both develop the same disorder."},
+  {q:"Beck's Cognitive Triad of depression involves negative automatic thoughts about:", opts:["A. Childhood, parents, and the future","B. Self, present experience, and the future","C. Work, relationships, and physical health","D. Id, ego, and superego"], ans:1, exp:"Beck identified three domains of negative automatic thinking in depression: (1) the SELF ('I am worthless/inadequate'), (2) PRESENT EXPERIENCE ('everything is terrible and difficult'), and (3) the FUTURE ('things will never improve'). These three reinforce each other in a downward spiral."},
+
+  // THERAPY (10)
+  {q:"In his client-centered therapy, Carl Rogers pioneered an approach featuring:", opts:["A. Systematic desensitization and exposure hierarchies","B. Free association and dream analysis","C. Unconditional positive regard and active listening","D. Rational challenging of irrational beliefs"], ans:2, exp:"Rogers' person-centered therapy is characterized by unconditional positive regard (accepting the client without judgment), genuine empathy, active listening (echoing, restating, clarifying), and a non-directive stance — the client leads the session, not the therapist."},
+  {q:"According to Aaron Beck, the most effective therapists are those who:", opts:["A. Maintain strict professional distance to stay objective","B. Follow a rigid therapeutic protocol to ensure consistency","C. Work collaboratively with the patient as equal partners","D. All of the above"], ans:2, exp:"Beck emphasized that the most effective cognitive therapists work WITH the client as a collaborator — not as an authority figure imposing diagnoses and solutions. This collaborative empiricism (testing beliefs together) is central to cognitive therapy's effectiveness."},
+  {q:"When evaluating the potential effectiveness of a therapy, one must be wary of:", opts:["A. Spontaneous remission (people getting better on their own)","B. Placebo effects (believing treatment works can itself help)","C. Bias effects (knowing you're being treated affects outcomes)","D. All of the above"], ans:3, exp:"All three are real threats to valid conclusions about therapy effectiveness. Solutions: spontaneous remission → use control groups; placebo effects → use placebo control conditions; bias effects → use double-blind designs and treatment manuals to standardize delivery."},
+  {q:"Future progress in clinical psychology is most likely to come from:", opts:["A. New forms of systematic desensitization","B. Prevention of mental illness","C. Traditional psychodynamic approaches","D. Longer-term psychoanalysis"], ans:1, exp:"According to lecture, the greatest future advances in clinical psychology are expected to come from PREVENTION — identifying risk factors early, reducing stigma to encourage early treatment, and stopping disorders before they fully develop, rather than only treating established illness."},
+  {q:"EMDR (Eye Movement Desensitization and Reprocessing) can be understood as:", opts:["A. A purely neurological intervention with no placebo component","B. Exposure therapy combined with a placebo component","C. A purely cognitive intervention","D. A form of systematic desensitization without exposure"], ans:1, exp:"Research suggests EMDR works primarily because it includes EXPOSURE (confronting the traumatic memory) — the eye movements add a placebo element. Controlled studies find that EMDR without the eye movements is equally effective, suggesting the specific eye movement component isn't the active ingredient."},
+  {q:"Which therapy modality has the strongest evidence base for treating specific phobias?", opts:["A. Psychodynamic therapy","B. Person-centered therapy","C. Behavior therapy (exposure/systematic desensitization)","D. Rational Emotive Therapy"], ans:2, exp:"Behavior therapy — specifically exposure-based techniques like systematic desensitization and flooding — has the strongest evidence for specific phobias. It works through counterconditioning: replacing the fear response with a relaxation response through repeated, graded exposure."},
+  {q:"A token economy is an example of which type of therapy?", opts:["A. Classical conditioning / counterconditioning","B. Operant conditioning","C. Cognitive restructuring","D. Psychodynamic insight therapy"], ans:1, exp:"A token economy uses OPERANT CONDITIONING — tokens are reinforcers given immediately after desired behaviors. The tokens can later be exchanged for privileges (secondary reinforcement). This is behavior therapy based on Skinner's principles, not classical conditioning (which involves reflexive responses to stimuli)."},
+  {q:"The therapeutic alliance is best described as:", opts:["A. An agreement between therapists to share client information","B. A professional organization for licensed therapists","C. A bond of trust and mutual understanding between therapist and client","D. A legal contract between client and therapist"], ans:2, exp:"The therapeutic alliance — the quality of the collaborative relationship between therapist and client — is one of the strongest predictors of therapy success regardless of which therapy type is used. Warmth, trust, and shared goals matter as much as technique."},
+  {q:"Transference in psychoanalysis refers to:", opts:["A. A therapist sharing their personal feelings with the client","B. Moving a client to a different therapist mid-treatment","C. The patient redirecting emotions from past relationships onto the therapist","D. A resistance to unconscious material becoming conscious"], ans:2, exp:"Transference occurs when the client unconsciously projects feelings and expectations from past relationships (especially early ones with parents) onto the therapist. Freud saw this as both an obstacle AND an opportunity — by analyzing transference, clients gain insight into their relational patterns."},
+  {q:"Cognitive Behavioral Therapy (CBT) is most effective for:", opts:["A. Specific phobias and bed-wetting only","B. Schizophrenia and bipolar disorder primarily","C. Anxiety, panic disorder, PTSD, insomnia, and depression","D. Only severe psychotic disorders"], ans:2, exp:"CBT has the broadest and strongest evidence base of any psychotherapy — particularly effective for anxiety disorders (including panic disorder, social anxiety, specific phobias), PTSD, insomnia (CBT-I), and depression. It's typically short-term (8–20 sessions) and structured, making it practical and testable."},
+];
+
+let answeredCount = 0;
+let correctCount = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-questions');
+  container.innerHTML = '';
+  answeredCount = 0;
+  correctCount = 0;
+  updateProgress();
+
+  quizData.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `qcard-${qi}`;
+    
+    const letters = ['A','B','C','D'];
+    const optHtml = q.opts.map((opt, oi) => `
+      <button class="option-btn" onclick="selectAnswer(${qi}, ${oi})" id="opt-${qi}-${oi}">
+        <span class="opt-letter">${letters[oi]}.</span>
+        <span>${opt.replace(/^[A-D]\.\s*/,'')}</span>
+      </button>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="q-number">Question ${qi+1} of ${quizData.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optHtml}</div>
+      <div class="explanation" id="exp-${qi}"><strong>Explanation:</strong> ${q.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+
+  document.getElementById('score-card').classList.remove('show');
+}
+
+function selectAnswer(qi, selected) {
+  const q = quizData[qi];
+  const buttons = document.querySelectorAll(`#qcard-${qi} .option-btn`);
+  buttons.forEach(btn => btn.disabled = true);
+  
+  const wasAlreadyAnswered = buttons[0].disabled && !buttons[0].classList.contains('correct') && !buttons[0].classList.contains('wrong') && !buttons[0].classList.contains('reveal-correct');
+  
+  buttons[selected].classList.add(selected === q.ans ? 'correct' : 'wrong');
+  if (selected !== q.ans) {
+    buttons[q.ans].classList.add('reveal-correct');
+  }
+  
+  document.getElementById(`exp-${qi}`).classList.add('show');
+  
+  answeredCount++;
+  if (selected === q.ans) correctCount++;
+  updateProgress();
+  
+  if (answeredCount === quizData.length) {
+    setTimeout(showScore, 800);
+  }
+}
+
+function updateProgress() {
+  const pct = (answeredCount / quizData.length) * 100;
+  document.getElementById('quiz-fill').style.width = pct + '%';
+  document.getElementById('quiz-progress-label').textContent = `${answeredCount} / ${quizData.length} answered`;
+}
+
+function showScore() {
+  const scoreCard = document.getElementById('score-card');
+  scoreCard.classList.add('show');
+  document.getElementById('score-num').textContent = correctCount;
+  const pct = Math.round((correctCount / quizData.length) * 100);
+  
+  let grade, msg;
+  if (pct >= 90) { grade = 'Excellent — A'; msg = 'Outstanding work. You know this material cold.'; }
+  else if (pct >= 80) { grade = 'Great — B'; msg = 'Solid performance. Review the questions you missed.'; }
+  else if (pct >= 70) { grade = 'Good — C'; msg = 'Decent foundation. Revisit the topic sections above.'; }
+  else if (pct >= 60) { grade = 'Fair — D'; msg = 'More review needed. Use the flashcards for the key terms.'; }
+  else { grade = 'Keep Studying'; msg = 'Go through each topic section carefully, then try again.'; }
+  
+  document.getElementById('score-grade').textContent = `${grade} (${pct}%)`;
+  document.getElementById('score-msg').textContent = msg;
+  scoreCard.scrollIntoView({behavior:'smooth'});
+}
+
+function resetQuiz() {
+  document.getElementById('score-card').classList.remove('show');
+  buildQuiz();
+  window.scrollTo({top: document.getElementById('quiz').offsetTop - 80, behavior:'smooth'});
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
